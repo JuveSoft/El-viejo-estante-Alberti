@@ -43,6 +43,9 @@ document.getElementById("estante").textContent =
     esGeneral ? "Todos los estantes" : catalogosDisponibles[0].estante;
 document.getElementById("categoria").textContent =
     esGeneral ? "Buscar por marca de auto" : catalogosDisponibles[0].categoria;
+document.getElementById("categoria").hidden =
+    document.getElementById("categoria").textContent ===
+    document.getElementById("estante").textContent;
 
 const filtros = document.createElement("div");
 filtros.className = "filtros-catalogo";
@@ -62,9 +65,13 @@ function crearSelector(id, titulo, opcionTodas, valores){
     return selector;
 }
 
-const filtroEstante = esGeneral
-    ? crearSelector("filtro-estante", "Estante", "Todos los estantes", productos.map(p => p.estante))
-    : null;
+const paginaGeneral = new URL("../buscar.html", document.currentScript.src).href;
+const filtroEstante = crearSelector(
+    "filtro-estante", "Estante", "Todos los estantes", productos.map(p => p.estante)
+);
+if(!esGeneral){
+    filtroEstante.value = catalogosDisponibles[0].estante;
+}
 const filtroMarca = crearSelector(
     "filtro-marca", "Marca de auto", "Todas las marcas", productos.flatMap(p => p.marcasAuto)
 );
@@ -78,20 +85,7 @@ filtroMarcaProducto.add(new Option("Sin especificar", "sin-especificar"));
 const limpiar = document.createElement("button");
 limpiar.type = "button";
 limpiar.textContent = "Mostrar todos";
-filtros.appendChild(limpiar);
-
-const aviso = document.createElement("p");
-aviso.className = "aviso-compatibilidad";
-aviso.textContent = "La marca de auto no garantiza compatibilidad con todos sus modelos. " +
-    "Consultá la aplicación del repuesto. “Sin especificar” no significa universal.";
-filtros.appendChild(aviso);
-
-if(!esGeneral){
-    const enlace = document.createElement("a");
-    enlace.href = new URL("../buscar.html", document.currentScript.src).href;
-    enlace.textContent = "Buscar en todos los estantes";
-    filtros.appendChild(enlace);
-}
+filtros.prepend(limpiar);
 
 const resumen = document.createElement("p");
 resumen.className = "resumen-resultados";
@@ -107,15 +101,48 @@ const anterior = document.getElementById("anterior");
 let filtrados = productos;
 let actual = 0;
 
+function paginasCatalogo(){
+    const ofertas = filtrados.filter(producto => producto.ofertaEspecial);
+    const normales = filtrados.filter(producto => !producto.ofertaEspecial);
+    const paginasNormales = Array.from(
+        {length: Math.ceil(normales.length / 4)},
+        (_, indice) => normales.slice(indice * 4, indice * 4 + 4)
+    );
+    return [...ofertas.map(producto => [producto]), ...paginasNormales];
+}
+
+function ajustarTamanioTexto(elemento){
+    elemento.style.fontSize = "";
+    const estiloInicial = window.getComputedStyle(elemento);
+    let tamaño = parseFloat(estiloInicial.fontSize);
+    const minimo = 7;
+
+    while(tamaño > minimo &&
+          (elemento.scrollWidth > elemento.clientWidth ||
+           elemento.scrollHeight > elemento.clientHeight)){
+        tamaño -= 0.5;
+        elemento.style.fontSize = `${tamaño}px`;
+    }
+}
+
+function ajustarTextosHoja(){
+    hoja.querySelectorAll(".dato, .marca, .precio p").forEach(ajustarTamanioTexto);
+}
+
 function mostrarPagina(){
     hoja.replaceChildren();
-    const paginas = Math.ceil(filtrados.length / 4);
-    contador.textContent = paginas ? `Página ${actual + 1} de ${paginas}` : "Sin páginas";
-    anterior.disabled = siguiente.disabled = paginas <= 1;
+    const paginas = paginasCatalogo();
+    contador.textContent = paginas.length
+        ? `Página ${actual + 1} de ${paginas.length}`
+        : "Sin páginas";
+    anterior.disabled = siguiente.disabled = paginas.length <= 1;
 
-    filtrados.slice(actual * 4, actual * 4 + 4).forEach(producto => {
+    (paginas[actual] ?? []).forEach(producto => {
         const tarjeta = document.createElement("div");
         tarjeta.className = "card";
+        if(producto.ofertaEspecial){
+            tarjeta.classList.add("card-oferta");
+        }
         const imagen = document.createElement("img");
         imagen.className = "imagen";
         imagen.src = new URL(producto.foto, producto.base).href;
@@ -135,6 +162,13 @@ function mostrarPagina(){
             tarjeta.appendChild(origen);
         }
 
+        if(producto.ofertaEspecial){
+            const cartel = document.createElement("div");
+            cartel.className = "cartel-oferta";
+            cartel.textContent = producto.textoOferta?.trim() || "OFERTA ESPECIAL";
+            tarjeta.appendChild(cartel);
+        }
+
         const dato = document.createElement("div");
         dato.className = "dato";
         dato.textContent = producto.aplicacion;
@@ -149,11 +183,12 @@ function mostrarPagina(){
         tarjeta.append(dato, marca, precio);
         hoja.appendChild(tarjeta);
     });
+    ajustarTextosHoja();
 }
 
 function filtrar(){
     filtrados = productos.filter(producto => {
-        const coincideEstante = !filtroEstante || !filtroEstante.value ||
+        const coincideEstante = !filtroEstante.value ||
             producto.estante === filtroEstante.value;
         const coincideMarca = !filtroMarca.value ||
             (filtroMarca.value === "sin-especificar"
@@ -174,24 +209,27 @@ function filtrar(){
 
 filtroMarca.addEventListener("change", filtrar);
 filtroMarcaProducto.addEventListener("change", filtrar);
-if(filtroEstante){
-    filtroEstante.addEventListener("change", filtrar);
-}
-limpiar.addEventListener("click", () => {
-    filtroMarca.value = "";
-    filtroMarcaProducto.value = "";
-    if(filtroEstante){
-        filtroEstante.value = "";
+filtroEstante.addEventListener("change", () => {
+    if(!esGeneral && !filtroEstante.value){
+        window.location.assign(paginaGeneral);
+        return;
     }
     filtrar();
 });
+limpiar.addEventListener("click", () => {
+    filtroMarca.value = "";
+    filtroMarcaProducto.value = "";
+    filtroEstante.value = esGeneral ? "" : catalogosDisponibles[0].estante;
+    filtrar();
+});
 siguiente.addEventListener("click", () => {
-    actual = (actual + 1) % Math.ceil(filtrados.length / 4);
+    const paginas = paginasCatalogo().length;
+    actual = paginas ? (actual + 1) % paginas : 0;
     mostrarPagina();
 });
 anterior.addEventListener("click", () => {
-    const paginas = Math.ceil(filtrados.length / 4);
-    actual = (actual + paginas - 1) % paginas;
+    const paginas = paginasCatalogo().length;
+    actual = paginas ? (actual + paginas - 1) % paginas : 0;
     mostrarPagina();
 });
 
@@ -247,3 +285,4 @@ visor.addEventListener("close", () => {
 });
 
 filtrar();
+window.addEventListener("resize", ajustarTextosHoja);

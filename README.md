@@ -43,14 +43,19 @@ Los archivos de datos se registran en `window.catalogos`; `base` conserva la ubi
 de sus imágenes tanto desde su página como desde la búsqueda general. Editar un
 artículo en su archivo original actualiza ambas vistas.
 
-La búsqueda general carga doce catálogos: platinos, platino y condensador,
+La búsqueda general carga trece catálogos: platinos, platino y condensador,
 tapas, bujías, cables de bujías, portalámparas, lámparas, bombas de combustible, bombas de
-agua, filtros de aceite y plásticos delanteros y traseros. Las aplicaciones y precios sin confirmar se muestran
+agua, filtros de aceite, plásticos delanteros y traseros e insignias. Las aplicaciones y precios sin confirmar se muestran
 sin atribuir compatibilidades y como **Consultar precio**, respectivamente.
 No incluye el catálogo antiguo de tapas ni las plantillas de correas, embragues
 y filtros generales, que todavía tienen datos de ejemplo.
 Para incorporar otro catálogo terminado, agregar su etiqueta `<script data-catalogo>`
 en [buscar.html](buscar.html), antes de [js/scripts.js](js/scripts.js).
+
+Las insignias incluyen las doce fotos Peugeot y Renault. Las dos fichas
+originales conservan su precio de $ 2.500; las nuevas muestran **Consultar
+precio**. El fabricante del repuesto queda sin especificar y las aplicaciones
+se toman de las fotos y los nombres de archivo, sin agregar modelos no indicados.
 
 La carga informa errores si falta un catálogo o un artículo tiene `marcasAuto`
 inválido. Los filtros no corrigen las fotos faltantes ni las aplicaciones originales.

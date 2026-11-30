@@ -1,6 +1,6 @@
 .hoja {
   margin-top: 20px;
-  gap: 10px; 
+  gap: 10px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 }
@@ -12,7 +12,7 @@
 .filtros-catalogo {
   display: grid;
   gap: 5px;
-  margin-top: 16px;
+  margin-top: 4px;
 }
 
 .filtros-catalogo label {
@@ -34,7 +34,7 @@
 
 
 .filtros-catalogo button {
-  margin-top: 10px;
+  margin-top: 0;
   cursor: pointer;
 }
 
@@ -55,9 +55,9 @@
   color: #0003c2;
 }
 
-body[data-catalogo="general"] .card {
-  height: 38vh;
-  min-height: 280px;
+body[data-catalogo="general"] .card:not(.card-oferta) {
+  height: 32vh;
+  min-height: 240px;
 }
 
 .flechas button:disabled {
@@ -76,12 +76,12 @@ body[data-catalogo="general"] .card {
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
   width: 100%;
-  height: 30vh;
+  height: 25vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 0 10px;
+  padding: 0 6px;
 }
 
 .oculta {
@@ -93,11 +93,59 @@ body[data-catalogo="general"] .card {
   /* o block*/
 }
 
+.card-oferta {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: min(60vh, 520px);
+  min-height: 350px;
+  padding: 10px 12px;
+  border: 2px solid #d90000;
+}
+
+.card-oferta .imagen {
+  height: 48%;
+}
+
+.cartel-oferta {
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d90000;
+  color: white;
+  border-radius: 8px;
+  font-size: clamp(10px, 3.5vw, 18px);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.card-oferta .dato {
+  height: 16%;
+  min-height: 44px;
+  font-size: clamp(10px, 4vw, 20px);
+}
+
+.card-oferta .marca {
+  max-height: none;
+  min-height: 24px;
+  font-size: clamp(9px, 3vw, 17px);
+}
+
+.card-oferta .precio {
+  height: 12%;
+  min-height: 44px;
+  font-size: clamp(10px, 4vw, 22px);
+  background: #b00000;
+}
+
 .imagen {
   width: 100%;
   height: 40%;
   object-fit: contain;
-  margin-bottom: 0px;  
+  margin-bottom: 0px;
 }
 
 .card .imagen {
@@ -175,18 +223,35 @@ html.visor-abierto {
 .dato {
   display: flex;
   color: #0c0c0c;
-  /* font-size:0.95rem; */
-  font-size: clamp(6px, 4vw, 20px);
-  margin:auto;
+  width: 100%;
+  min-width: 0;
+  font-size: clamp(8px, 3.5vw, 18px);
+  line-height: 1.15;
+  margin: auto;
+  padding: 2px 4px;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  height: 13%;  
+  height: 13%;
+  overflow-wrap: anywhere;
+  overflow: hidden;
 }
 
-.precio {  
+.marca {
+  width: 100%;
+  min-width: 0;
+  max-height: 10%;
+  padding: 2px 4px;
+  font-size: clamp(8px, 3vw, 16px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+
+.precio {
   background: #d90000;
   color: white;
-  padding: 22px 10px;
+  padding: 6px 4px;
   border-radius: 10px;
   height: 10%;
   font-weight: bold;

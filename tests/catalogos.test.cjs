@@ -54,6 +54,32 @@ function cargar(archivos){
     return contexto.window.catalogos;
 }
 
+test("las insignias cubren las fotos y conservan sus precios y marcas de auto", () => {
+    const fuente = path.join(raiz, "estante_accesorios", "insignias", "insignias.js");
+    assert.ok(fuentes.includes(fuente));
+    const catalogo = cargar([fuente])[0];
+    assert.equal(catalogo.estante, "Accesorios");
+    assert.equal(catalogo.categoria, "Insignias");
+    const fotos = fs.readdirSync(path.join(path.dirname(fuente), "img"))
+        .filter(nombre => /\.(webp|png|jpe?g)$/i.test(nombre));
+    assert.equal(fotos.length, 12);
+    assert.equal(catalogo.productos.length, fotos.length);
+    for(const foto of fotos){
+        const encontrados = catalogo.productos.filter(p => p.foto === `img/${foto}`);
+        assert.equal(encontrados.length, 1, foto);
+        const producto = encontrados[0];
+        assert.deepEqual(Array.from(producto.marcasAuto),
+            [foto.startsWith("ins_peug") ? "Peugeot" : "Renault"]);
+        assert.equal(producto.marca ?? producto.Marca ?? "", "");
+        assert.equal(producto.precio,
+            ["ins_peug-405.webp", "ins_peug-505-SRi.webp"].includes(foto)
+                ? "$ 2.500-" : "Consultar precio");
+    }
+    assert.ok(catalogo.productos.some(p => p.aplicacion === "Peugeot SR Injection"));
+    const indice = fs.readFileSync(path.join(raiz, "estante_accesorios", "indice.html"), "utf8");
+    assert.match(indice, /href="insignias\/"[^>]*>\s*EL ESTANTE DE LAS INSIGNIAS/);
+});
+
 test("los catálogos comparten datos sin colisiones", () => {
     assert.ok(fuentes.length > 0);
     const catalogos = cargar(fuentes);
