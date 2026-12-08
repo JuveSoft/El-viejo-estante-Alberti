@@ -149,6 +149,7 @@ body[data-catalogo="general"] .card:not(.card-oferta) {
 }
 
 .card .imagen {
+  margin-top: 10px;
   cursor: zoom-in;
 }
 
@@ -268,6 +269,21 @@ html.visor-abierto {
   justify-content: center;
   align-items: center;
   font-size: clamp(8px, 5vw, 25px);
+}
+
+.precio-numerico {
+  height: calc(20% - 10px);
+  min-height: 32px;
+}
+
+.card-oferta .precio-numerico {
+  height: calc(24% - 10px);
+  min-height: 78px;
+}
+
+.precio-numerico p {
+  font-size: clamp(18px, 10vw + 2px, 52px);
+  line-height: 1.125;
 }
 
 .oculta {

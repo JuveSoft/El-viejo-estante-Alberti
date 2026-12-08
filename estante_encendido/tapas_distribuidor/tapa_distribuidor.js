@@ -85,7 +85,7 @@
             precio: "$ 5.000-"
         },
         {
-            foto: "img/tapa_distrib_Fiat_lada.webp",
+            foto: "img/Tapa_distrib_Fiat_Lada_Aleko.png",
             aplicacion: "Fiat / Lada / Aleko",
             marcasAuto: ["Fiat", "Lada", "Moskvitch"],
             marca: "Genoud 2040",
@@ -99,7 +99,7 @@
             precio: "$ 5.000-"
         },
         {
-            foto: "img/tapa_distrib_f600.png",
+            foto: "img/Tapa_distrib_f-600.png",
             aplicacion: "F-600",
             marcasAuto: ["Fiat"],
             precio: "$ 5.000-"
@@ -126,7 +126,7 @@
             precio: "$ 5.000-"
         },
         {
-            foto: "img/Tapa_distrib_f-600.png",
+            foto: "img/Tapa_distr_Fiat_600_genoud_2005.jpeg",
             aplicacion: "F-600",
             marcasAuto: ["Fiat"],
             marca: "Genoud 2005",
@@ -151,7 +151,7 @@
             aplicacion: "Ford A",
             marcasAuto: ["Ford"],
             marca: "OS",
-            precio: "$ 15.000-"
+            precio: "$ 18.000-"
         },
         {
             foto: "img/tapa_distrib_falcon.webp",
@@ -161,10 +161,10 @@
             precio: "$ 5.000-"
         },
         {
-            foto: "img/tapa_distrib_falcon.webp",
-            aplicacion: "Falcon",
-            marcasAuto: ["Ford"],
-            precio: "$ 5.000-"
+            foto: "img/Hudson_35-37.png",
+            aplicacion: "Hudson 35-37",
+            marcasAuto: ["Hudson"],
+            precio: "$ 15.000-"
         }
 
 

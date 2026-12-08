@@ -177,6 +177,9 @@ function mostrarPagina(){
         marca.textContent = producto.marca ?? producto.Marca ?? "";
         const precio = document.createElement("div");
         precio.className = "precio";
+        if (/\d/.test(producto.precio)) {
+            precio.classList.add("precio-numerico");
+        }
         const importe = document.createElement("p");
         importe.textContent = producto.precio;
         precio.appendChild(importe);

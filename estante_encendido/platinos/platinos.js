@@ -15,13 +15,13 @@
             foto: "img/platinos_falcon.webp",
             aplicacion: "Falcon / F100 / Varios",
             marcasAuto: ["Ford"],
-            precio: "$ 5.000-"
+            precio: "$ 3.000-"
         },
         {
             foto: "img/platinos_fiat_125.webp",
             aplicacion: "125 / 128 / 133 / Varios",
             marcasAuto: ["Fiat"],
-            precio: "$ 5.000-"
+            precio: "$ 3.000-"
         },
         {
             foto: "img/platinos_toyota_1.6celica.webp",
@@ -33,7 +33,7 @@
             foto: "img/platinos_falcon.webp",
             aplicacion: "Chevrolet",
             marcasAuto: ["Chevrolet"],
-            precio: "$ 5.000-"
+            precio: "$ 3.000-"
         },
         {
             foto: "img/platinos_fiat_125.webp",
@@ -51,37 +51,37 @@
             foto: "img/platinos_fiat_125.webp",
             aplicacion: "Gacel / Denda",
             marcasAuto: ["Volkswagen"],
-            precio: "$ 5.000-"
+            precio: "$ 3.000-"
         },       
         {
             foto: "img/platinos_falcon.webp",
             aplicacion: "Falcon / F100 / Varios",
             marcasAuto: ["Ford"],
-            precio: "$ 5.000-"
+            precio: "$ 3.000-"
         },
         {
             foto: "img/plainos_taunus.webp",
             aplicacion: "Peugeot 404",
             marcasAuto: ["Peugeot"],
-            precio: "$ 5.000-"
+            precio: "$ 3.000-"
         },
         {
             foto: "img/platinos_falcon.webp",
             aplicacion: "Peugeot 504",
             marcasAuto: ["Peugeot"],
-            precio: "$ 5.000-"
+            precio: "$ 3.000-"
         },
         {
             foto: "img/platinos_fiat_125.webp",
             aplicacion: "Peugeot 505",
             marcasAuto: ["Peugeot"],
-            precio: "$ 5.000-"
+            precio: "$ 3.000-"
         },        
         {
             foto: "img/platinos_falcon.webp",
             aplicacion: "Falcon / F100 / Varios",
             marcasAuto: ["Ford"],
-            precio: "$ 5.000-"
+            precio: "$ 3.000-"
         },
         {
             foto: "img/platinos_r-4.webp",
