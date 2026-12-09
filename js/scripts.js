@@ -126,7 +126,8 @@ function ajustarTamanioTexto(elemento){
 }
 
 function ajustarTextosHoja(){
-    hoja.querySelectorAll(".dato, .marca, .precio p").forEach(ajustarTamanioTexto);
+    hoja.querySelectorAll(".codigo, .dato, .marcas-auto, .marca, .precio p")
+        .forEach(ajustarTamanioTexto);
 }
 
 function mostrarPagina(){
@@ -169,9 +170,22 @@ function mostrarPagina(){
             tarjeta.appendChild(cartel);
         }
 
+        if(typeof producto.codigo === "string" && producto.codigo.trim()){
+            const codigo = document.createElement("div");
+            codigo.className = "codigo";
+            codigo.textContent = `Código: ${producto.codigo.trim()}`;
+            tarjeta.appendChild(codigo);
+        }
+
         const dato = document.createElement("div");
         dato.className = "dato";
         dato.textContent = producto.aplicacion;
+        if(producto.marcasAuto.length){
+            dato.classList.add("dato-con-marcas-auto");
+        }
+        const marcasAuto = document.createElement("div");
+        marcasAuto.className = "marcas-auto";
+        marcasAuto.textContent = producto.marcasAuto.join(" / ");
         const marca = document.createElement("div");
         marca.className = "marca";
         marca.textContent = producto.marca ?? producto.Marca ?? "";
@@ -183,7 +197,11 @@ function mostrarPagina(){
         const importe = document.createElement("p");
         importe.textContent = producto.precio;
         precio.appendChild(importe);
-        tarjeta.append(dato, marca, precio);
+        tarjeta.append(dato);
+        if(producto.marcasAuto.length){
+            tarjeta.append(marcasAuto);
+        }
+        tarjeta.append(marca, precio);
         hoja.appendChild(tarjeta);
     });
     ajustarTextosHoja();

@@ -27,24 +27,28 @@
             foto: "img/Filtr_peug_orig_1109-51.png",
             aplicacion: "Peugeot - original 1109-51",
             marcasAuto: ["Peugeot"],
+            marca: "Original",
             precio: "$ 18.000-"
         },
         {
             foto: "img/Filtr_peug_orig_1109CA.png",
             aplicacion: "Peugeot - original 1109CA",
             marcasAuto: ["Peugeot"],
+            marca: "Original",
             precio: "$ 18.000-"
         },
         {
             foto: "img/Filtr_peug_cartucho_orig_189149.png",
             aplicacion: "Peugeot - Cartucho original 189149",
             marcasAuto: ["Peugeot"],
+            marca: "Original",
             precio: "$ 18.000-"
         },
         {
             foto: "img/filtr_peugeot_orig_1109870.png",
             aplicacion: "Peugeot - Original 1109870",
             marcasAuto: ["Peugeot"],
+            marca: "Original",
             precio: "$ 10.000-"
         },
         {
@@ -136,33 +140,37 @@
         },
         {
             foto: "img/filtr_ac_mtorcraft_r-fl-32.png",
-            aplicacion: "Motorcraft R-FL-32",
+            aplicacion: "Motorcraft R-FL-32",            
+            marcasAuto: ["Ford"],
             marca: "Motorcraft",
-            marcasAuto: [],
             precio: "$ 10.000-"
         },
         {
             foto: "img/filtr_fiat_orig_aceite_1044861_147_spazio.png",
             aplicacion: "Fiat 147 y Spazio - Original 1044861",
             marcasAuto: ["Fiat"],
+            marca: "Original",
             precio: "$ 18.000-"
         },
         {
             foto: "img/filtr_fiat_orig_aceite_5951865_diesel_varios.png",
             aplicacion: "Fiat diésel - Original 5951865",
             marcasAuto: ["Fiat"],
+            marca: "Original",
             precio: "$ 18.000-"
         },
         {
             foto: "img/filtr_ren_orig_4-6-12_7702070200.png",
             aplicacion: "Renault 4, 6 y 12 - Original 7702070200",
             marcasAuto: ["Renault"],
+            marca: "Original",
             precio: "$ 18.000-"
         },
         {
             foto: "img/filtro_aceite_Asia_topic-KIA_Besta_2.7_95-96.png",
             aplicacion: "Asia Topic / Kia Besta 2.7 (1995-1996)",
             marcasAuto: ["Asia", "Kia"],
+            marca: "",
             precio: "$ 18.000-"
         }
 

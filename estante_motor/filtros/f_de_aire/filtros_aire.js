@@ -7,6 +7,7 @@
     productos: [
           {
             foto: "img/f_aire_cordoba.webp",
+            codigo: "AR1643PM",
             aplicacion: "Filtro aire Seat Cordoba",
             marcasAuto: ["SEAT"],
             precio: "$ 5.000-"
@@ -40,6 +41,18 @@
             aplicacion: "Filtro aire R-9 y R-11",
             marcasAuto: ["Renault"],
             precio: "$ 8.000-"  
+        },
+        {
+            foto: "img/filtro_aire_torino.webp",
+            aplicacion: "Filtro aire Torino",
+            marcasAuto: ["IKA - Renault"],
+            precio: "$ 15.000-"
+        },
+        {
+            foto: "img/filtro_aire_spazio_diesel.png",
+            aplicacion: "Filtro aire Spazio Diesel",
+            marcasAuto: ["Fiat"],
+            precio: "$ 8.000-"
         }
 
     ]

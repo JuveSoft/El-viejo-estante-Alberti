@@ -378,7 +378,8 @@ function cargarVisor(general = true, catalogos = cargar(fuentes)){
     const elementos = new Map();
     function elemento(){
         return {
-            value: "", children: [], eventos: {}, textContent: "",
+            value: "", children: [], eventos: {}, textContent: "", className: "",
+            classList: { add(){} },
             append(...hijos){ this.children.push(...hijos); },
             appendChild(hijo){ this.append(hijo); },
             prepend(hijo){ this.children.unshift(hijo); },
@@ -387,11 +388,12 @@ function cargarVisor(general = true, catalogos = cargar(fuentes)){
             replaceChildren(){ this.children = []; },
             setAttribute(){},
             addEventListener(tipo, accion){ this.eventos[tipo] = accion; },
+            querySelectorAll(){ return []; },
             querySelector(){ return elemento(); }
         };
     }
     const contexto = vm.createContext({
-        window: { catalogos },
+        window: { catalogos, addEventListener(){} },
         URL,
         Option: function(text, value){ return { text, value }; },
         document: {
@@ -409,6 +411,42 @@ function cargarVisor(general = true, catalogos = cargar(fuentes)){
     vm.runInContext(fs.readFileSync(path.join(raiz, "js", "scripts.js"), "utf8"), contexto);
     return expresion => vm.runInContext(expresion, contexto);
 }
+
+test("las tarjetas muestran el código y marcasAuto solo cuando están cargados", () => {
+    const catalogo = [{
+        base: "https://ejemplo.test/catalogo/",
+        estante: "Repuestos",
+        categoria: "Filtros",
+        productos: [{
+            foto: "filtro.webp",
+            codigo: "AR1643PM",
+            aplicacion: "Filtro aire Seat Cordoba",
+            marcasAuto: ["Fiat", "SEAT"],
+            Marca: "Kobla",
+            precio: "Consultar precio"
+        }, {
+            foto: "otro-filtro.webp",
+            aplicacion: "Filtro aire Cherokee",
+            marcasAuto: [],
+            Marca: "Kobla",
+            precio: "Consultar precio"
+        }]
+    }];
+    const evaluar = cargarVisor(false, catalogo);
+    const elementos = JSON.parse(evaluar(`JSON.stringify(
+        hoja.children.map(tarjeta => tarjeta.children.map(elemento => ({
+            className: elemento.className,
+            textContent: elemento.textContent
+        })))
+    )`));
+    assert.deepEqual(elementos[0].map(elemento => elemento.className),
+        ["imagen", "codigo", "dato", "marcas-auto", "marca", "precio"]);
+    assert.equal(elementos[0][1].textContent, "Código: AR1643PM");
+    assert.equal(elementos[0][3].textContent, "Fiat / SEAT");
+    assert.equal(elementos[0][4].textContent, "Kobla");
+    assert.deepEqual(elementos[1].map(elemento => elemento.className),
+        ["imagen", "dato", "marca", "precio"]);
+});
 
 test("el filtro de producto agrupa códigos sin alterar marcas compuestas ni fichas", () => {
     const evaluar = cargarVisor();

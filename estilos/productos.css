@@ -96,27 +96,29 @@ body[data-catalogo="general"] .card:not(.card-oferta) {
 .card-oferta {
   grid-column: 1 / -1;
   width: 100%;
-  height: min(60vh, 520px);
-  min-height: 350px;
+  height: auto;
+  min-height: max(350px, min(60vh, 520px));
+  aspect-ratio: auto;
   padding: 10px 12px;
   border: 2px solid #d90000;
 }
 
 .card-oferta .imagen {
-  height: 48%;
+  height: clamp(168px, 28.8vh, 249.6px);
 }
 
 .cartel-oferta {
   width: 100%;
   min-height: 34px;
-  padding: 7px 8px;
+  padding: 15px 8px;
+  margin-top: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #d90000;
-  color: white;
+  background: #ffe605;
+  color: rgb(0, 38, 255);
   border-radius: 8px;
-  font-size: clamp(10px, 3.5vw, 18px);
+  font-size: clamp(10px, 5vw, 18px);
   font-weight: bold;
   letter-spacing: 0.5px;
   text-align: center;
@@ -129,9 +131,9 @@ body[data-catalogo="general"] .card:not(.card-oferta) {
 }
 
 .card-oferta .marca {
-  max-height: none;
+  max-height: none; 
   min-height: 24px;
-  font-size: clamp(9px, 3vw, 17px);
+  font-size: clamp(12px, calc(3vw + 3px), 20px);
 }
 
 .card-oferta .precio {
@@ -221,6 +223,34 @@ html.visor-abierto {
   font-size: clamp(10px, 3vw, 15px);
 }
 
+.codigo {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 4px 0;
+  margin-bottom: 3px;
+  font-size: clamp(8px, 3vw, 15px);
+  font-weight: bold;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  transform: translateY(5px);
+}
+
+.codigo + .dato {
+  margin-top: 0;
+  padding-top: 0;
+  transform: translateY(5px);
+}
+
+.codigo ~ .marcas-auto,
+.codigo ~ .marca {
+  transform: translateY(5px);
+}
+
+.codigo ~ .marcas-auto {
+  transform: translateY(10px);
+}
+
 .dato {
   display: flex;
   color: #0c0c0c;
@@ -238,13 +268,42 @@ html.visor-abierto {
   overflow: hidden;
 }
 
+.dato-con-marcas-auto {
+  margin-bottom: 3px;
+  padding-bottom: 0;
+}
+
+.marcas-auto {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 13px;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  transform: translateY(-3px);
+}
+
+.marcas-auto + .marca {
+  padding-top: 0;
+}
+
+.card-oferta .marcas-auto {
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
 .marca {
   width: 100%;
   min-width: 0;
-  max-height: 10%;
+  max-height: 15%;
   padding: 2px 4px;
-  font-size: clamp(8px, 3vw, 16px);
+  font-size: clamp(11px, calc(5vw + 3px), 19px);
   line-height: 1.15;
+  font-weight: bold;
+  letter-spacing: 1px;
   overflow-wrap: anywhere;
   overflow: hidden;
 }
@@ -268,7 +327,7 @@ html.visor-abierto {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: clamp(8px, 5vw, 25px);
+  font-size: clamp(10px, 8vw, 25px);
 }
 
 .precio-numerico {
