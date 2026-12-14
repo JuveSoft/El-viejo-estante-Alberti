@@ -62,7 +62,7 @@ test("las insignias cubren las fotos y conservan sus precios y marcas de auto", 
     assert.equal(catalogo.categoria, "Insignias");
     const fotos = fs.readdirSync(path.join(path.dirname(fuente), "img"))
         .filter(nombre => /\.(webp|png|jpe?g)$/i.test(nombre));
-    assert.equal(fotos.length, 12);
+    assert.equal(fotos.length, 25);
     assert.equal(catalogo.productos.length, fotos.length);
     for(const foto of fotos){
         const encontrados = catalogo.productos.filter(p => p.foto === `img/${foto}`);

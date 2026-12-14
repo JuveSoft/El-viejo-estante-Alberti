@@ -21,7 +21,7 @@
         {
             foto: "img/3_CV.jpg",
             aplicacion: "Filtro aire 3 CV",
-            marcasAuto: ["Renault"],
+            marcasAuto: ["Citroën"],
             precio: "$ 8.000-"
         },
         {
@@ -45,7 +45,7 @@
         {
             foto: "img/filtro_aire_torino.webp",
             aplicacion: "Filtro aire Torino",
-            marcasAuto: ["IKA - Renault"],
+            marcasAuto: [],
             precio: "$ 15.000-"
         },
         {
@@ -53,6 +53,20 @@
             aplicacion: "Filtro aire Spazio Diesel",
             marcasAuto: ["Fiat"],
             precio: "$ 8.000-"
+        },
+        {
+            foto: "img/filtr_aire_orig_VW_06f133843A_vento_audi.png",
+            aplicacion: "Volkswagen Vento / Audi - Original 06F133843A",
+            marcasAuto: ["Volkswagen"],
+            marca: "Original",
+            precio: "$ 15.000"
+        },
+        {
+            foto: "img/filtr_VW_vento_1K0127434A.png",
+            aplicacion: "Volkswagen Vento - Original 1K0127434A",
+            marcasAuto: ["Volkswagen"],
+            marca: "Original",
+            precio: "$ 15.000"
         }
 
     ]

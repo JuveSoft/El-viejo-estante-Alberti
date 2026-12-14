@@ -10,7 +10,7 @@
             foto: "img/chevr_400_65-68.webp",
             aplicacion: "Chevrolet 400 65-68",
             marcasAuto: ["Chevrolet"],
-            precio: "$ 15.000-"
+            precio: "$ 10.000-"
         },
         {
             foto: "img/chevr_p-up_67-73.webp",
