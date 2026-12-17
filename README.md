@@ -106,6 +106,17 @@ archivo; la compatibilidad con aire acondicionado requiere confirmación.
 La foto de la bomba de nafta Ford guardada en esa carpeta sigue perteneciendo
 solo al catálogo de combustible.
 
+Las tapas de radiador Nap tienen 23 fichas, identificadas por los códigos de las
+imágenes y disponibles en el índice de refrigeración y la búsqueda general. Las
+20 fichas de modelos con código de letra tienen precio de $ 7.000 y las tres fichas
+de modelos japoneses, de $ 10.000. No se asignaron marcas de auto sin confirmar. La imagen
+identificada en su archivo como `FG-9` muestra el código **FJ9**.
+
+En accesorios se agregaron plásticos delanteros transparentes para Fiat Duna / Uno
+y Ford Falcon, y un juego de punteras para Fiat Súper Europa. Las fichas existentes
+de plásticos traseros Ford F-100 con y sin marcha atrás usan las nuevas fotos.
+Los precios de estas fichas quedan como **Consultar precio**.
+
 Para comprobar los datos y las rutas de los catálogos con Node.js:
 
 ```powershell

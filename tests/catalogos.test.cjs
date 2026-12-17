@@ -54,6 +54,56 @@ function cargar(archivos){
     return contexto.window.catalogos;
 }
 
+test("las nuevas fotos de accesorios aparecen en sus catálogos y en la búsqueda", () => {
+    const casos = [
+        ["plasticos/delanteros/delanteros.js", "img/del_duna_uno.png", "Fiat", "Duna / Uno"],
+        ["plasticos/delanteros/delanteros.js", "img/falcon_del.png", "Ford", "Falcon"],
+        ["plasticos/traseros/traseros.js", "img/tras_F-100_c_marcha atras.png", "Ford", "con marcha atrás"],
+        ["plasticos/traseros/traseros.js", "img/tras_F-100_s_marcha atras.png", "Ford", "sin marcha atrás"],
+        ["varios/varios.js", "../jgo_punteras_super_europa.png", "Fiat", "punteras Fiat Súper Europa"]
+    ];
+    for(const [archivo, foto, marca, aplicacion] of casos){
+        const fuente = path.join(raiz, "estante_accesorios", ...archivo.split("/"));
+        assert.ok(fuentes.includes(fuente), archivo);
+        const catalogo = cargar([fuente])[0];
+        const encontrados = catalogo.productos.filter(p => p.foto === foto);
+        assert.equal(encontrados.length, 1, foto);
+        const producto = encontrados[0];
+        assert.ok(producto.aplicacion.includes(aplicacion), foto);
+        assert.deepEqual(Array.from(producto.marcasAuto), [marca]);
+        assert.equal(producto.precio, "Consultar precio");
+        assert.ok(fs.existsSync(path.resolve(path.dirname(fuente), ...foto.split("/"))), foto);
+    }
+    const traseros = cargar([path.join(raiz, "estante_accesorios", "plasticos", "traseros", "traseros.js")])[0];
+    assert.equal(traseros.productos.filter(p => p.aplicacion.includes("Ford F-100")).length, 2);
+});
+
+test("las tapas de radiador cubren las fotos y tienen precios cargados", () => {
+    const fuente = path.join(raiz, "estante_refrigeracion", "tapas", "tapas.js");
+    assert.ok(fuentes.includes(fuente));
+    const catalogo = cargar([fuente])[0];
+    const fotos = fs.readdirSync(path.join(path.dirname(fuente), "img"))
+        .filter(nombre => /\.(png|jpe?g|webp)$/i.test(nombre));
+    assert.equal(fotos.length, 23);
+    assert.equal(catalogo.productos.length, fotos.length);
+    for(const foto of fotos){
+        const encontrados = catalogo.productos.filter(p => p.foto === `img/${foto}`);
+        assert.equal(encontrados.length, 1, foto);
+        const producto = encontrados[0];
+        assert.ok(producto.codigo, foto);
+        assert.equal(producto.marca, "Nap");
+        assert.equal(producto.marcasAuto.length, 0);
+        assert.ok(typeof producto.precio === "string" && producto.precio.trim(), foto);
+    }
+    assert.equal(catalogo.productos.find(p => p.foto === "img/nap_FJ-8_FG-9.png").codigo, "FJ8 / FJ9");
+    const indicePrincipal = fs.readFileSync(path.join(raiz, "indice.html"), "utf8");
+    const indice = fs.readFileSync(path.join(raiz, "estante_refrigeracion", "indice.html"), "utf8");
+    assert.match(indicePrincipal, /href="estante_refrigeracion\/indice\.html"/);
+    assert.match(indice, /href="index\.html"/);
+    assert.equal(new URL(catalogo.pagina, catalogo.base).href,
+        pathToFileURL(path.join(raiz, "estante_refrigeracion", "index.html")).href);
+});
+
 test("las insignias cubren las fotos y conservan sus precios y marcas de auto", () => {
     const fuente = path.join(raiz, "estante_accesorios", "insignias", "insignias.js");
     assert.ok(fuentes.includes(fuente));
@@ -204,15 +254,17 @@ test("las páginas de origen cargan su catálogo y el visor compartido", () => {
     for(const fuente of fuentes){
         const directorio = path.dirname(fuente);
         const catalogo = cargar([fuente])[0];
-        const html = fs.readFileSync(path.join(directorio, catalogo.pagina ?? "index.html"), "utf8");
+        const paginaCatalogo = path.resolve(directorio, catalogo.pagina ?? "index.html");
+        const directorioPagina = path.dirname(paginaCatalogo);
+        const html = fs.readFileSync(paginaCatalogo, "utf8");
         const scripts = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)]
-            .map(coincidencia => path.resolve(directorio, ...coincidencia[1].split("/")));
+            .map(coincidencia => path.resolve(directorioPagina, ...coincidencia[1].split("/")));
         assert.ok(scripts.includes(fuente), fuente);
         assert.ok(scripts.includes(path.join(raiz, "js", "scripts.js")));
         scripts.forEach(script => assert.ok(fs.existsSync(script), script));
         const estilos = [...html.matchAll(/<link[^>]*href="([^"]+)"/g)];
         estilos.forEach(([, href]) =>
-            assert.ok(fs.existsSync(path.resolve(directorio, ...href.split("/"))), href));
+            assert.ok(fs.existsSync(path.resolve(directorioPagina, ...href.split("/"))), href));
     }
 });
 

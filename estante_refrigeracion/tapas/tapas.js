@@ -1,0 +1,31 @@
+(window.catalogos = window.catalogos || []).push({
+    base: new URL(".", document.currentScript.src).href,
+    pagina: "../index.html",
+    estante: "Refrigeración",
+    categoria: "Tapas de radiador",
+    productos: [
+        { foto: "img/nap_a.png", codigo: "A", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_B.png", codigo: "B", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_c.png", codigo: "C", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_d.png", codigo: "D", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_e.png", codigo: "E", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_G.png", codigo: "G", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_H.png", codigo: "H", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_I.png", codigo: "I", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_J.png", codigo: "J", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_L.png", codigo: "L", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_n.png", codigo: "N", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_P.png", codigo: "P", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_Q.png", codigo: "Q", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_R.png", codigo: "R", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_T.png", codigo: "T", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_V.png", codigo: "V", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_W.png", codigo: "W", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_X.png", codigo: "X", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_Y.png", codigo: "Y", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_Z.png", codigo: "Z", aplicacion: "Tapa de radiador", marcasAuto: [], marca: "Nap", precio: "$ 7.000,-" },
+        { foto: "img/nap_CJ-8_CJ-9.png", codigo: "CJ8 / CJ9", aplicacion: "Tapas de radiador japonesas giratorias", marcasAuto: [], marca: "Nap", precio: "$ 10.000.-" },
+        { foto: "img/nap_CJ10_CJ11.png", codigo: "CJ10 / CJ11", aplicacion: "Tapas de radiador japonesas de boca chica", marcasAuto: [], marca: "Nap", precio: "$ 10.000.-" },
+        { foto: "img/nap_FJ-8_FG-9.png", codigo: "FJ8 / FJ9", aplicacion: "Tapas de radiador japonesas fijas", marcasAuto: [], marca: "Nap", precio: "$ 10.000.-" }
+    ]
+});

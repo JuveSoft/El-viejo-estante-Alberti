@@ -99,6 +99,18 @@
             aplicacion: "Volkswagen 1500 - Delantero desde 1982",
             marcasAuto: ["Volkswagen"],
             precio: "$ 5.000"
+        },
+        {
+            foto: "img/del_duna_uno.png",
+            aplicacion: "Fiat Duna / Uno - Plástico delantero transparente",
+            marcasAuto: ["Fiat"],
+            precio: "Consultar precio"
+        },
+        {
+            foto: "img/falcon_del.png",
+            aplicacion: "Ford Falcon - Plástico delantero transparente",
+            marcasAuto: ["Ford"],
+            precio: "Consultar precio"
         }
     ]
 });

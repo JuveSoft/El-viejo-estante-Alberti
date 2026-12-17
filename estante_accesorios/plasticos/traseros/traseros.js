@@ -25,14 +25,14 @@
             precio: "Consultar precio"
         },
         {
-            foto: "img/f-100_tras_74-80_m_atras.webp",
+            foto: "img/tras_F-100_c_marcha atras.png",
             aplicacion: "Ford F-100 - Trasero con marcha atrás 1974-1980",
             marcasAuto: ["Ford"],
             precio: "Consultar precio"
         },
         {
-            foto: "img/f-100_tras_74-80_rojo.webp",
-            aplicacion: "Ford F-100 - Trasero rojo 1974-1980",
+            foto: "img/tras_F-100_s_marcha atras.png",
+            aplicacion: "Ford F-100 - Trasero rojo sin marcha atrás 1974-1980",
             marcasAuto: ["Ford"],
             precio: "Consultar precio"
         }

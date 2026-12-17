@@ -79,6 +79,13 @@
       marcasAuto: ["Chevrolet"],
       marca: "EGA",
       precio: "$ 5.000"
+    },
+    {
+      foto: "../jgo_punteras_super_europa.png",
+      aplicacion: "Juego de punteras Fiat Súper Europa",
+      marcasAuto: ["Fiat"],
+      marca: "",
+      precio: "Consultar precio"
     }
   ]
 });
