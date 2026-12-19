@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+if git diff --cached --quiet -- 'estilos/*.css' '*.html' versionar-css.php .githooks/pre-commit; then
+    exit 0
+fi
+
+php_bin=php
+if ! command -v php >/dev/null && [ -x /c/xampp/php/php.exe ]; then
+    php_bin=/c/xampp/php/php.exe
+fi
+
+# Versionar solo el contenido preparado, incluso con archivos parcialmente preparados.
+tmp=$(mktemp -d)
+trap 'rm -f "$tmp/files" "$tmp/changed"; rm -rf "$tmp/site"; rmdir "$tmp"' EXIT
+mkdir "$tmp/site"
+git ls-files -z -- 'estilos/*.css' '*.html' > "$tmp/files"
+git checkout-index --prefix="$tmp/site/" -z --stdin < "$tmp/files"
+"$php_bin" versionar-css.php "$tmp/site" > "$tmp/changed"
+if [ -s "$tmp/changed" ]; then
+    index=$(git rev-parse --path-format=absolute --git-path index)
+    GIT_INDEX_FILE="$index" git --git-dir="$(git rev-parse --absolute-git-dir)" --work-tree="$tmp/site" \
+        --literal-pathspecs add --pathspec-from-file="$tmp/changed" --pathspec-file-nul
+fi

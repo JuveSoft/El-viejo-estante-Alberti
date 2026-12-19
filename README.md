@@ -9,6 +9,14 @@ necesita más espacio en pantallas pequeñas.
 Los enlaces de regreso se distinguen por el fondo verde claro y el texto azul
 intenso. En los índices, la flecha de regreso apunta a la izquierda.
 
+## Actualizar los estilos
+
+En cada clon, ejecutá una vez `git config --local core.hooksPath .githooks`
+desde la raíz del proyecto. Con PHP disponible (incluido en XAMPP), el hook
+de cada commit actualiza `?v=` según el CSS preparado e incluye los enlaces
+actualizados sin agregar otras ediciones pendientes. Para actualizar las
+versiones manualmente, ejecutá `php .\versionar-css.php`.
+
 ## Buscar por marca de auto
 
 Desde el índice, **Buscar repuestos por marca de auto** abre [la búsqueda general](buscar.html).
