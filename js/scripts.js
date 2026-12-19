@@ -52,6 +52,8 @@ filtros.className = "filtros-catalogo";
 contenedor.prepend(filtros);
 
 function crearSelector(id, titulo, opcionTodas, valores){
+    const campo = document.createElement("div");
+    campo.className = "campo-filtro";
     const etiqueta = document.createElement("label");
     etiqueta.htmlFor = id;
     etiqueta.textContent = titulo;
@@ -61,23 +63,24 @@ function crearSelector(id, titulo, opcionTodas, valores){
     [...new Set(valores)].sort((a, b) => a.localeCompare(b, "es")).forEach(valor => {
         selector.add(new Option(valor, valor));
     });
-    filtros.append(etiqueta, selector);
+    campo.append(etiqueta, selector);
+    filtros.appendChild(campo);
     return selector;
 }
 
 const paginaGeneral = new URL("../buscar.html", document.currentScript.src).href;
 const filtroEstante = crearSelector(
-    "filtro-estante", "Estante", "Todos los estantes", productos.map(p => p.estante)
+    "filtro-estante", "Estante", "Todos", productos.map(p => p.estante)
 );
 if(!esGeneral){
     filtroEstante.value = catalogosDisponibles[0].estante;
 }
 const filtroMarca = crearSelector(
-    "filtro-marca", "Marca de auto", "Todas las marcas", productos.flatMap(p => p.marcasAuto)
+    "filtro-marca", "Marca de auto", "Todas", productos.flatMap(p => p.marcasAuto)
 );
 filtroMarca.add(new Option("Sin especificar", "sin-especificar"));
 const filtroMarcaProducto = crearSelector(
-    "filtro-marca-producto", "Marca del producto", "Todas las marcas de producto",
+    "filtro-marca-producto", "Marca del producto", "Todas",
     productos.map(p => p.marcaProducto).filter(Boolean)
 );
 filtroMarcaProducto.add(new Option("Sin especificar", "sin-especificar"));
@@ -85,7 +88,7 @@ filtroMarcaProducto.add(new Option("Sin especificar", "sin-especificar"));
 const limpiar = document.createElement("button");
 limpiar.type = "button";
 limpiar.textContent = "Mostrar todos";
-filtros.prepend(limpiar);
+filtros.appendChild(limpiar);
 
 const resumen = document.createElement("p");
 resumen.className = "resumen-resultados";
@@ -98,6 +101,7 @@ contenedor.appendChild(hoja);
 const contador = document.getElementById("contador");
 const siguiente = document.getElementById("siguiente");
 const anterior = document.getElementById("anterior");
+const accesoCatalogoPdf = document.getElementById("acceso-catalogo-pdf");
 let filtrados = productos;
 let actual = 0;
 
@@ -136,6 +140,9 @@ function mostrarPagina(){
     contador.textContent = paginas.length
         ? `Página ${actual + 1} de ${paginas.length}`
         : "Sin páginas";
+    if(accesoCatalogoPdf){
+        accesoCatalogoPdf.hidden = !paginas.length || actual !== paginas.length - 1;
+    }
     anterior.disabled = siguiente.disabled = paginas.length <= 1;
 
     (paginas[actual] ?? []).forEach(producto => {
@@ -185,7 +192,7 @@ function mostrarPagina(){
         }
         const marcasAuto = document.createElement("div");
         marcasAuto.className = "marcas-auto";
-        marcasAuto.textContent = producto.marcasAuto.join(" / ");
+        marcasAuto.textContent = producto.resumenMarcas ?? producto.marcasAuto.join(" / ");
         const marca = document.createElement("div");
         marca.className = "marca";
         marca.textContent = producto.marca ?? producto.Marca ?? "";
@@ -204,6 +211,9 @@ function mostrarPagina(){
         tarjeta.append(marca, precio);
         hoja.appendChild(tarjeta);
     });
+    if(accesoCatalogoPdf && !accesoCatalogoPdf.hidden){
+        hoja.appendChild(accesoCatalogoPdf);
+    }
     ajustarTextosHoja();
 }
 

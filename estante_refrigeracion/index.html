@@ -26,6 +26,30 @@
     <button id="siguiente">Siguiente</button>
   </div>
   </div>
+  <div id="acceso-catalogo-pdf" class="acceso-catalogo-pdf" hidden>
+    <button id="abrir-catalogo-pdf" class="card" type="button" aria-controls="catalogo-pdf" aria-expanded="false">
+      <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+        <path d="M5 9h4M5 12h4M15 9h4M15 12h4"/>
+      </svg>
+      Ver catálogo de aplicaciones
+    </button>
+  </div>
+  <section id="catalogo-pdf" class="catalogo-pdf" aria-labelledby="titulo-catalogo-pdf" hidden>
+    <div class="cabecera-catalogo-pdf">
+      <h2 id="titulo-catalogo-pdf">Catálogo de tapas</h2>
+      <button id="cerrar-catalogo-pdf" type="button">Volver a las tapas</button>
+    </div>
+    <div class="controles-catalogo-pdf">
+      <button id="reducir-pdf" type="button" aria-label="Reducir página">−</button>
+      <button id="ampliar-pdf" type="button" aria-label="Ampliar página">+</button>
+    </div>
+    <p><a href="tapas/img/catalogo_marcas_ordenado.pdf" download>Descargar PDF original</a></p>
+    <p id="error-catalogo-pdf" role="alert" hidden>No se pudo cargar la hoja del catálogo. Recargá la página e intentá de nuevo.</p>
+    <div class="hoja-catalogo-pdf" tabindex="0" aria-label="Catálogo completo; desplazá para recorrer las ocho hojas">
+      <div id="documento-catalogo-pdf"></div>
+    </div>
+  </section>
   <div class="volver"><a href="indice.html">Volver al índice</a></div>
 <footer class="footer">
     Lubricantes Alberti · Alberti 4168 · Mar del Plata<br>
@@ -34,6 +58,7 @@
   <script src="tapas/tapas.js"></script>
 
 <script src="../js/scripts.js"></script>
+<script src="tapas/catalogo-pdf.js"></script>
 
 </body>
 

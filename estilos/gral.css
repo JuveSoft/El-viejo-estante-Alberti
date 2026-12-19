@@ -70,6 +70,26 @@ body {
   font-size: clamp(10px, 4vw, 16px);
 }
 
+.volver a[href$="indice.html"] {
+  display: inline-block;
+  padding: 10px 16px;
+}
+
+.indice .estante[href="../indice.html"],
+.volver a[href$="indice.html"],
+#cerrar-catalogo-pdf {
+  background-color: #b9f5c6;
+  color: #0003c2;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.indice .estante[href="../indice.html"]:is(:hover, :focus-visible),
+.volver a[href$="indice.html"]:is(:hover, :focus-visible),
+#cerrar-catalogo-pdf:is(:hover, :focus-visible) {
+  background-color: #91e8a6;
+}
+
 .footer{
     max-width:600px;
     margin:auto auto 0 auto;

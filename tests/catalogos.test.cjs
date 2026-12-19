@@ -11,7 +11,7 @@ const fuentes = [...pagina.matchAll(/<script data-catalogo src="([^"]+)"/g)]
     .map(coincidencia => path.join(raiz, ...coincidencia[1].split("/")));
 const marcasValidas = new Set([
     "Alfa Romeo", "BMW", "Chevrolet", "Citroën", "Dodge", "Fiat", "Ford",
-    "IKA", "Jeep", "Kaiser", "Lada", "Moskvitch", "Peugeot", "Renault",
+    "IKA", "Jeep", "Kaiser", "Lada", "Peugeot", "Renault",
     "SEAT", "Siam", "Toyota", "Volkswagen"
 ]);
 
@@ -53,6 +53,100 @@ function cargar(archivos){
     }
     return contexto.window.catalogos;
 }
+
+test("los reguladores de Encendido cubren las fotos y distinguen los modelos C de 6 y 12 V", () => {
+    const carpeta = path.join(raiz, "estante_encendido", "reguladores_voltaje");
+    const fuente = path.join(carpeta, "reguladores.js");
+    assert.ok(fuentes.includes(fuente));
+    const { productos } = cargar([fuente])[0];
+    const fotos = fs.readdirSync(path.join(carpeta, "img")).filter(f => /\.png$/i.test(f));
+    assert.deepEqual(Array.from(productos, p => p.foto).sort(), fotos.map(f => `img/${f}`).sort());
+    const modelosC = productos.filter(p => p.codigo === "C");
+    assert.equal(modelosC.length, 2);
+    assert.ok(modelosC.some(p => p.aplicacion.startsWith("6 V") && p.marcasAuto.includes("Volkswagen")));
+    assert.ok(modelosC.some(p => p.aplicacion.startsWith("12 V") && p.marcasAuto.includes("Mercedes-Benz")));
+    const visor = cargarVisor(false, cargar([fuente]));
+    visor('filtroMarca.value = "Fiat"; filtroMarcaProducto.value = "Garef"; filtrar()');
+    assert.equal(visor("filtrados.length"), 1);
+    assert.ok(visor('filtrados[0].marcasAuto.includes("Peugeot")'));
+});
+
+test("los nueve plásticos nuevos aparecen una sola vez en la posición correspondiente", () => {
+    const casos = [
+        ["delanteros", "img/plast_del_chevr-400_60-64.png", "Chevrolet", "1960-1964"],
+        ["delanteros", "img/plast_del_falcon_62-72.png", "Ford", "1962-1972"],
+        ["delanteros", "../traseros/img/plast_del_reanault_posicion_guiño.png", "Renault", "Modelo a confirmar"],
+        ["traseros", "img/chevr_400_tras_rally.png", "Chevrolet", "Rally"],
+        ["traseros", "img/plast_tras_Fiat-600.png", "Fiat", "Fiat 600"],
+        ["traseros", "img/plast_tras_R-12_78_en_adelante.png", "Renault", "desde 1978"],
+        ["traseros", "img/plast_tras_chevr_400_68-71.png", "Chevrolet", "1968-1971"],
+        ["traseros", "img/plast_tras_renault_marcha_atras.png", "Renault", "Modelo a confirmar"],
+        ["varios", "../plasticos/traseros/img/plast_lateral_giro_posicion_citroen_2CV.png", "Citroën", "lateral"]
+    ];
+    const catalogos = cargar(fuentes);
+    for(const [seccion, foto, marca, descripcion] of casos){
+        const fuente = seccion === "varios"
+            ? path.join(raiz, "estante_accesorios", "varios", "varios.js")
+            : path.join(raiz, "estante_accesorios", "plasticos", seccion, `${seccion}.js`);
+        assert.ok(fuentes.includes(fuente));
+        const catalogo = cargar([fuente])[0];
+        const producto = catalogo.productos.find(p => p.foto === foto);
+        assert.ok(producto, foto);
+        assert.deepEqual(Array.from(producto.marcasAuto), [marca]);
+        assert.ok(producto.aplicacion.includes(descripcion), foto);
+        assert.equal(producto.precio, "Consultar precio");
+        const archivo = new URL(foto, catalogo.base).href;
+        assert.ok(fs.existsSync(path.resolve(path.dirname(fuente), ...foto.split("/"))));
+        assert.equal(catalogos.flatMap(c => c.productos.map(p => new URL(p.foto, c.base).href))
+            .filter(ruta => ruta === archivo).length, 1, foto);
+    }
+});
+
+test("automáticos y varios de encendido cubren las imágenes y cargan sus datos sin errores", () => {
+    const fuente = path.join(raiz, "estante_encendido", "Varios", "varios_encendido.js");
+    assert.ok(fuentes.includes(fuente));
+    const catalogo = cargar([fuente])[0];
+    const fotos = fs.readdirSync(path.join(path.dirname(fuente), "img"))
+        .filter(foto => /\.(png|jpe?g|webp)$/i.test(foto));
+    assert.equal(catalogo.estante, "Encendido");
+    assert.equal(catalogo.productos.length, 15);
+    assert.equal(catalogo.productos.length, fotos.length);
+    const precios = new Map([
+        ["automatico_arranque_chevr-400.png", "$ 60.000-"],
+        ["automatico_arranque_ford-sierra_R-11.png", "$ 45.000-"],
+        ["automatico_arranque_perkins.png", "$ 50.000-"],
+        ["automatico_arranque_peug-403-404-504_indiel.png", "$ 50.000-"],
+        ["automatico_Dodge-1500.png", "$ 40.000-"]
+    ]);
+    for(const foto of fotos){
+        const fichas = catalogo.productos.filter(p => p.foto === `img/${foto}`);
+        assert.equal(fichas.length, 1, foto);
+        const ficha = fichas[0];
+        if(precios.has(foto)){
+            assert.equal(ficha.precio, precios.get(foto));
+        } else {
+            assert.ok(typeof ficha.precio === "string" && ficha.precio.trim(), foto);
+        }
+        ficha.marcasAuto.forEach(marca => assert.ok(marcasValidas.has(marca), marca));
+    }
+    const producto = foto => catalogo.productos.find(p => p.foto === `img/${foto}`);
+    assert.deepEqual(Array.from(producto("automatico_arranque_chevr-400.png").marcasAuto), ["Chevrolet", "Ford"]);
+    assert.deepEqual(Array.from(producto("automatico_arranque_ford-sierra_R-11.png").marcasAuto), ["Ford", "Renault"]);
+    assert.deepEqual(Array.from(producto("automatico_arranque_perkins.png").marcasAuto), []);
+    assert.deepEqual(Array.from(producto("automatico_F-128.png").marcasAuto), ["Fiat"]);
+    assert.deepEqual(Array.from(producto("automatico_VW_gacel_tria.png").marcasAuto), ["Volkswagen"]);
+    assert.deepEqual(Array.from(producto("avance_vacio_fiat_peugeot.png").marcasAuto), ["Fiat", "Peugeot"]);
+    assert.equal(producto("conmutador_ignicion.png").marcasAuto.length, 0);
+    assert.equal(producto("jgo_cubre_bornes_goma.png").marcasAuto.length, 0);
+    const indice = fs.readFileSync(path.join(raiz, "estante_encendido", "indice.html"), "utf8");
+    assert.match(indice, /href="Varios\/index\.html"/);
+    assert.doesNotMatch(indice, /href="Varios\/indice\.html"/);
+    const fichas = fs.readFileSync(path.join(path.dirname(fuente), "index.html"), "utf8");
+    assert.match(fichas, /href="\.\.\/indice\.html"/);
+    const indiceVarios = fs.readFileSync(path.join(path.dirname(fuente), "indice.html"), "utf8");
+    assert.match(indiceVarios, /href="index\.html"/);
+    assert.match(indiceVarios, /http-equiv="refresh" content="0; url=index\.html"/);
+});
 
 test("las nuevas fotos de accesorios aparecen en sus catálogos y en la búsqueda", () => {
     const casos = [
@@ -456,13 +550,92 @@ function cargarVisor(general = true, catalogos = cargar(fuentes)){
                 return elementos.get(selector);
             },
             querySelectorAll(){ return { length: general ? catalogos.length : 0 }; },
-            getElementById(id){ return this.querySelector(`#${id}`); },
+            getElementById(id){
+                if(id === "acceso-catalogo-pdf" && (general || catalogos[0].categoria !== "Tapas de radiador")) return null;
+                return this.querySelector(`#${id}`);
+            },
             createElement: elemento
         }
     });
     vm.runInContext(fs.readFileSync(path.join(raiz, "js", "scripts.js"), "utf8"), contexto);
     return expresion => vm.runInContext(expresion, contexto);
 }
+
+test("el acceso al PDF de tapas aparece solo en la última página con resultados", () => {
+    const fuente = path.join(raiz, "estante_refrigeracion", "tapas", "tapas.js");
+    const evaluar = cargarVisor(false, cargar([fuente]));
+    assert.equal(evaluar("accesoCatalogoPdf.hidden"), true);
+    evaluar("anterior.eventos.click()");
+    assert.equal(evaluar("contador.textContent"), "Página 6 de 6");
+    assert.equal(evaluar("accesoCatalogoPdf.hidden"), false);
+    assert.equal(evaluar("hoja.children.length"), 4);
+    assert.equal(evaluar("hoja.children[3] === accesoCatalogoPdf"), true);
+    assert.equal(evaluar("resumen.textContent"), "23 artículos");
+    evaluar("siguiente.eventos.click()");
+    assert.equal(evaluar("accesoCatalogoPdf.hidden"), true);
+    assert.equal(evaluar("hoja.children.includes(accesoCatalogoPdf)"), false);
+    evaluar('filtroMarcaProducto.value = "otra"; filtrar()');
+    assert.equal(evaluar("contador.textContent"), "Sin páginas");
+    assert.equal(evaluar("accesoCatalogoPdf.hidden"), true);
+    evaluar('filtroMarcaProducto.value = "Nap"; filtrar(); anterior.eventos.click()');
+    assert.equal(evaluar("accesoCatalogoPdf.hidden"), false);
+
+    const pdf = path.join(raiz, "estante_refrigeracion", "tapas", "img", "catalogo_marcas_ordenado.pdf");
+    assert.equal(fs.readFileSync(pdf).subarray(0, 5).toString(), "%PDF-");
+});
+
+test("el catálogo de aplicaciones abre las ocho hojas sin salir de la página", () => {
+    const elementos = new Map();
+    const document = {
+        createElement(){
+            return {
+                eventos: {},
+                addEventListener(tipo, accion){ this.eventos[tipo] = accion; }
+            };
+        },
+        querySelector(){ return this.getElementById("productos-tapas"); },
+        getElementById(id){
+            if(!elementos.has(id)){
+                elementos.set(id, {
+                    eventos: {}, style: {}, parentElement: {}, children: [],
+                    replaceChildren(){ this.children = []; },
+                    appendChild(hijo){ this.children.push(hijo); },
+                    addEventListener(tipo, accion){ this.eventos[tipo] = accion; },
+                    setAttribute(nombre, valor){ this[nombre] = valor; },
+                    removeAttribute(nombre){ delete this[nombre]; },
+                    focus(){ this.enfocado = true; }
+                });
+            }
+            return elementos.get(id);
+        }
+    };
+    const archivo = path.join(raiz, "estante_refrigeracion", "tapas", "catalogo-pdf.js");
+    const contexto = vm.createContext({ document });
+    vm.runInContext(fs.readFileSync(archivo, "utf8"), contexto);
+    const obtener = id => document.getElementById(id);
+    obtener("abrir-catalogo-pdf").eventos.click();
+    assert.equal(obtener("catalogo-pdf").hidden, false);
+    assert.equal(obtener("productos-tapas").hidden, true);
+    assert.equal(obtener("acceso-catalogo-pdf").hidden, true);
+    assert.equal(obtener("abrir-catalogo-pdf")["aria-expanded"], "true");
+    assert.equal(obtener("documento-catalogo-pdf").children.length, 8);
+    for(let i = 1; i <= 8; i++){
+        const imagen = obtener("documento-catalogo-pdf").children[i - 1].src;
+        assert.equal(imagen, `tapas/hojas-catalogo/pagina-${String(i).padStart(2, "0")}.png`);
+        const ruta = path.join(raiz, "estante_refrigeracion", ...imagen.split("/"));
+        assert.equal(fs.readFileSync(ruta).subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    }
+    obtener("ampliar-pdf").eventos.click();
+    assert.equal(obtener("documento-catalogo-pdf").style.width, "150%");
+    obtener("documento-catalogo-pdf").children[0].eventos.error();
+    assert.equal(obtener("error-catalogo-pdf").hidden, false);
+    obtener("cerrar-catalogo-pdf").eventos.click();
+    assert.equal(obtener("catalogo-pdf").hidden, true);
+    assert.equal(obtener("productos-tapas").hidden, false);
+    assert.equal(obtener("acceso-catalogo-pdf").hidden, false);
+    assert.equal(obtener("abrir-catalogo-pdf")["aria-expanded"], "false");
+    assert.equal(obtener("abrir-catalogo-pdf").enfocado, true);
+});
 
 test("las tarjetas muestran el código y marcasAuto solo cuando están cargados", () => {
     const catalogo = [{
@@ -521,6 +694,18 @@ test("el filtro de producto agrupa códigos sin alterar marcas compuestas ni fic
     assert.equal(opciones.filter(o => o.value === "Genoud").length, 1);
     assert.ok(opciones.some(o => o.value === "sin-especificar"));
     assert.ok(opciones.every(o => !/^Genoud \d/.test(o.value)));
+});
+
+test("la marca Moskvitch no aparece en los filtros y sus fichas se conservan", () => {
+    const fuente = path.join(raiz, "estante_encendido", "tapas_distribuidor", "tapa_distribuidor.js");
+    const catalogo = cargar([fuente])[0];
+    const fichas = catalogo.productos.filter(p => p.foto === "img/Tapa_distrib_Fiat_Lada_Aleko.png");
+    assert.equal(fichas.length, 2);
+    for(const ficha of fichas){
+        assert.deepEqual(Array.from(ficha.marcasAuto), ["Fiat", "Lada"]);
+    }
+    const evaluar = cargarVisor();
+    assert.equal(evaluar('filtroMarca.children.some(opcion => opcion.value === "Moskvitch")'), false);
 });
 
 test("los tres filtros se combinan, reinician la página y se limpian juntos", () => {

@@ -81,6 +81,15 @@ body{
     color:#e4bd91;
     background-color:#272b27;
 }
+.estante[href="../indice.html"]{
+    padding-inline:16px;
+    flex-direction:row-reverse;
+    justify-content:flex-end;
+}
+.estante[href="../indice.html"]::after{
+    border-color:currentColor;
+    transform:rotate(225deg);
+}
 .estante:focus-visible{
     outline:2px solid #bd9871;
     outline-offset:4px;

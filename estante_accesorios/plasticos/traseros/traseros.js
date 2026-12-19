@@ -35,6 +35,36 @@
             aplicacion: "Ford F-100 - Trasero rojo sin marcha atrás 1974-1980",
             marcasAuto: ["Ford"],
             precio: "Consultar precio"
+        },
+        {
+            foto: "img/chevr_400_tras_rally.png",
+            aplicacion: "Chevrolet 400 Rally - Juego de plásticos traseros",
+            marcasAuto: ["Chevrolet"],
+            precio: "Consultar precio"
+        },
+        {
+            foto: "img/plast_tras_Fiat-600.png",
+            aplicacion: "Fiat 600 - Plástico trasero",
+            marcasAuto: ["Fiat"],
+            precio: "Consultar precio"
+        },
+        {
+            foto: "img/plast_tras_R-12_78_en_adelante.png",
+            aplicacion: "Renault 12 - Plástico trasero desde 1978",
+            marcasAuto: ["Renault"],
+            precio: "Consultar precio"
+        },
+        {
+            foto: "img/plast_tras_chevr_400_68-71.png",
+            aplicacion: "Chevrolet 400 - Plástico trasero 1968-1971",
+            marcasAuto: ["Chevrolet"],
+            precio: "Consultar precio"
+        },
+        {
+            foto: "img/plast_tras_renault_marcha_atras.png",
+            aplicacion: "Renault - Plástico trasero de marcha atrás - Modelo a confirmar",
+            marcasAuto: ["Renault"],
+            precio: "Consultar precio"
         }
     ]
 });

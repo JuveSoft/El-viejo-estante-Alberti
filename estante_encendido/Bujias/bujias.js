@@ -28,21 +28,21 @@
     },
 
     {
-      foto: "img/Champion_F9YC.webp",
-      aplicacion: "Champion F9YC - Ford Falcon / F-100",
-      marcasAuto: ["Ford"],
+      foto: "img/Champion_N9YC.webp",
+      aplicacion: "Fiat / Peugeot / Chevrolet",
+      marcasAuto: ["Fiat", "Peugeot", "Chevrolet"], 
       marca: "Champion",
       precio: "$ 3.000-",
     },
     {
-      foto: "img/Champion_N14YC.webp",
-      aplicacion: "Champion N14YC",
+      foto: "img/Champion_F14YC.webp",
+      aplicacion: "Champion F14YC",
       marcasAuto: ["Varios"],
       marca: "Champion",
       precio: "$ 3.000-",
     },
     {
-      foto: "img/Champion_N14YC.webp",
+      foto: "img/Champion_N14YC.avif",
       aplicacion: "Champion N14YC",
       marcasAuto: ["Varios"],
       marca: "Champion",
@@ -53,7 +53,7 @@
       aplicacion: "Champion N5C",
       marcasAuto: ["Competición"],
       marca: "Champion",
-      precio: "$ 5.0000-",
+      precio: "$ 5.000-",
     },
     {
       foto: "img/Champion_N7YC.webp",

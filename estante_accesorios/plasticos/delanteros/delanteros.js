@@ -111,6 +111,24 @@
             aplicacion: "Ford Falcon - Plástico delantero transparente",
             marcasAuto: ["Ford"],
             precio: "Consultar precio"
+        },
+        {
+            foto: "img/plast_del_chevr-400_60-64.png",
+            aplicacion: "Chevrolet 400 - Plástico delantero 1960-1964",
+            marcasAuto: ["Chevrolet"],
+            precio: "Consultar precio"
+        },
+        {
+            foto: "img/plast_del_falcon_62-72.png",
+            aplicacion: "Ford Falcon - Plástico delantero 1962-1972",
+            marcasAuto: ["Ford"],
+            precio: "Consultar precio"
+        },
+        {
+            foto: "../traseros/img/plast_del_reanault_posicion_guiño.png",
+            aplicacion: "Renault - Plástico delantero de posición y guiño - Modelo a confirmar",
+            marcasAuto: ["Renault"],
+            precio: "Consultar precio"
         }
     ]
 });

@@ -86,6 +86,13 @@
       marcasAuto: ["Fiat"],
       marca: "",
       precio: "Consultar precio"
+    },
+    {
+      foto: "../plasticos/traseros/img/plast_lateral_giro_posicion_citroen_2CV.png",
+      aplicacion: "Citroën 2CV - Plástico lateral de giro y posición",
+      marcasAuto: ["Citroën"],
+      marca: "",
+      precio: "Consultar precio"
     }
   ]
 });

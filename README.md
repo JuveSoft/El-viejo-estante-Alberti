@@ -6,6 +6,8 @@ claras, detalles cobre y separadores finos, definido en
 [estilos/caratula.css](estilos/caratula.css), sin depender de una imagen.
 Los enlaces conservan sus posiciones y destinos; el menú crece si el texto
 necesita más espacio en pantallas pequeñas.
+Los enlaces de regreso se distinguen por el fondo verde claro y el texto azul
+intenso. En los índices, la flecha de regreso apunta a la izquierda.
 
 ## Buscar por marca de auto
 
@@ -13,6 +15,9 @@ Desde el índice, **Buscar repuestos por marca de auto** abre [la búsqueda gene
 Permite combinar estante, marca de auto y **Marca del producto**. Cada catálogo
 también tiene ambos filtros de marca, con cuatro artículos por página y ampliación
 de fotos al tocar. **Mostrar todos** limpia todos los filtros.
+Los filtros se presentan en una barra compacta: dos columnas en el teléfono
+y una fila en pantallas más anchas, conservando las etiquetas y los selectores
+nativos para facilitar su uso táctil.
 
 El filtro de producto usa `marca` (o el campo anterior `Marca`). Agrupa códigos
 como `Genoud 1050` y `Genoud 2040` bajo **Genoud**, y `SM APK 128` / `SM FI-58`
@@ -43,7 +48,12 @@ Los archivos de datos se registran en `window.catalogos`; `base` conserva la ubi
 de sus imágenes tanto desde su página como desde la búsqueda general. Editar un
 artículo en su archivo original actualiza ambas vistas.
 
-La búsqueda general carga catorce catálogos: platinos, platino y condensador,
+En [Reguladores de voltaje](estante_encendido/reguladores_voltaje/index.html)
+hay 11 fichas con precio a consultar. Los modelos C de 6 V y 12 V son distintos.
+Las aplicaciones se tomaron de las fotos y sus nombres; ampliá la etiqueta
+para confirmar el modelo antes de elegir el repuesto.
+
+La búsqueda general incluye reguladores de voltaje, platinos, platino y condensador,
 tapas, bujías, cables de bujías, portalámparas, lámparas, bombas de combustible, bombas de
 agua, filtros de aceite, plásticos delanteros y traseros, insignias, parrillas y varios de accesorios y motor. Las aplicaciones y precios sin confirmar se muestran
 sin atribuir compatibilidades y como **Consultar precio**, respectivamente.
@@ -111,11 +121,30 @@ imágenes y disponibles en el índice de refrigeración y la búsqueda general. 
 20 fichas de modelos con código de letra tienen precio de $ 7.000 y las tres fichas
 de modelos japoneses, de $ 10.000. No se asignaron marcas de auto sin confirmar. La imagen
 identificada en su archivo como `FG-9` muestra el código **FJ9**.
+La cuarta tarjeta de la última página abre las ocho hojas del catálogo en un
+panel integrado, sin modal ni paginación: las hojas aparecen una debajo de otra
+y se recorren con scroll. Se pueden ampliar y volver sin perder la página ni los filtros. Las hojas
+son imágenes generadas a partir del PDF; si se modifica el PDF, hay que
+actualizarlas también. El panel ofrece además la descarga del PDF original.
 
 En accesorios se agregaron plásticos delanteros transparentes para Fiat Duna / Uno
 y Ford Falcon, y un juego de punteras para Fiat Súper Europa. Las fichas existentes
 de plásticos traseros Ford F-100 con y sin marcha atrás usan las nuevas fotos.
 Los precios de estas fichas quedan como **Consultar precio**.
+
+Se incorporaron otras nueve fotos de plásticos: tres delanteros (Chevrolet 400,
+Ford Falcon y Renault), cinco traseros (Chevrolet 400 Rally, Fiat 600, Renault 12,
+Chevrolet 400 y marcha atrás Renault) y un lateral de Citroën 2CV en accesorios
+varios. Los dos Renault sin modelo identificado quedan **a confirmar** y las
+fichas nuevas muestran **Consultar precio**, sin cambiar los precios anteriores.
+Las imágenes conservan sus carpetas y nombres originales.
+
+El índice de encendido abre directamente [Automáticos y varios de encendido](estante_encendido/Varios/index.html),
+también disponible en la búsqueda general. Sus 15 fichas cubren siete automáticos,
+dos avances de vacío, un temporizador PU 2501, un conmutador, cubrebornes y tres
+terminales de batería. Los precios se editan en su archivo de datos. Las aplicaciones parten de los
+nombres de las imágenes, sin ampliar compatibilidades. Perkins no se atribuye
+a una marca de auto y las aplicaciones genéricas quedan sin especificar.
 
 Para comprobar los datos y las rutas de los catálogos con Node.js:
 

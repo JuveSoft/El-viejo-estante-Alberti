@@ -87,7 +87,7 @@
         {
             foto: "img/Tapa_distrib_Fiat_Lada_Aleko.png",
             aplicacion: "Fiat / Lada / Aleko",
-            marcasAuto: ["Fiat", "Lada", "Moskvitch"],
+            marcasAuto: ["Fiat", "Lada"],
             marca: "Genoud 2040",
             precio: "$ 5.000-"
         },
@@ -121,7 +121,7 @@
         {
             foto: "img/Tapa_distrib_Fiat_Lada_Aleko.png",
             aplicacion: "Fiat / Lada / Aleko",
-            marcasAuto: ["Fiat", "Lada", "Moskvitch"],
+            marcasAuto: ["Fiat", "Lada"],
             marca: "Genoud 2040",
             precio: "$ 5.000-"
         },
